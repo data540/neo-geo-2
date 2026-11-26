@@ -31,8 +31,8 @@ export function SourcePowerRanking({ data, badgeLabel = "Últimos 30D" }: Props)
           </span>
         </div>
         <p className="text-center text-xs text-slate-400 py-12">
-          Sin fuentes citadas todavía. Los LLMs con búsqueda web (Perplexity, AI Overviews) reportan
-          dominios.
+          Sin fuentes citadas en este periodo. Solo los motores con búsqueda web reportan dominios
+          citados.
         </p>
       </div>
     );

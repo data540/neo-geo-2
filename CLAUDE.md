@@ -77,13 +77,15 @@ Todas las tablas tienen RLS activo. Las funciones helper `is_workspace_member(uu
 
 **Todos los LLMs se ejecutan exclusivamente a través de OpenRouter.** No hay mocks, ni fallbacks heurísticos, ni respuestas simuladas: si `OPENROUTER_API_KEY` no está configurada, el código lanza un error explícito en runtime. El objetivo es trabajar siempre con datos reales — nunca reintroducir mocks aunque sea "para desarrollo local".
 
-**Proveedores activos (3):**
+**Proveedores activos (2):** ChatGPT y AI Overviews. Perplexity está desactivado desde el 2026-11-26 (`llm_providers.enabled = false`) por coste: era ~90 % del gasto. Sus runs históricos siguen contando en los totales; solo se oculta en selectores, ajustes, Analytics y MCP.
+
+**Proveedores (histórico):**
 
 | `LlmProviderKey` | Label en UI   | Modelo default OpenRouter   |
 |------------------|---------------|-----------------------------|
 | `chatgpt`        | ChatGPT       | `openai/gpt-4o`             |
 | `gemini`         | AI Overviews  | `google/gemini-2.5-flash-lite` |
-| `perplexity`     | Perplexity    | `perplexity/sonar`          |
+| `perplexity`     | Perplexity (desactivado) | `perplexity/sonar` |
 
 > La key `"gemini"` se mantiene en la BD para no romper datos históricos (prompt_runs, mentions). El `name` en `llm_providers` es "AI Overviews". Los proveedores `claude` y `deepseek` están desactivados (`enabled = false`) desde la migración `0022`.
 

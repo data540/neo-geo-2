@@ -30,7 +30,8 @@ export interface McpTool {
   handler: (args: Record<string, unknown>, ctx: ToolContext) => Promise<unknown>;
 }
 
-const LLM_ENUM = ["chatgpt", "gemini", "perplexity"];
+// Perplexity desactivado desde 2026-11-26 (coste); sus runs históricos siguen en los totales.
+const LLM_ENUM = ["chatgpt", "gemini"];
 const daysProp = {
   days: { type: "integer", description: "Ventana en días (default 30).", default: 30 },
 };
@@ -39,7 +40,7 @@ const llmProp = {
     type: "string",
     enum: LLM_ENUM,
     description:
-      "Filtra por proveedor LLM: chatgpt (ChatGPT), gemini (AI Overviews) o perplexity. Omitir para agregado global.",
+      "Filtra por proveedor LLM: chatgpt (ChatGPT) o gemini (AI Overviews). Omitir para agregado global.",
   },
 };
 const countryProp = {

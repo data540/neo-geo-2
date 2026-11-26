@@ -86,8 +86,10 @@ export async function getLlmConfigAction(
 
   const { data, error } = await supabase
     .from("workspace_llm_config")
-    .select("*, llm_providers(key, name)")
-    .eq("workspace_id", workspaceId);
+    .select("*, llm_providers!inner(key, name, enabled)")
+    .eq("workspace_id", workspaceId)
+    // Proveedores desactivados globalmente (claude, deepseek, perplexity) no se muestran
+    .eq("llm_providers.enabled", true);
 
   if (error) return { success: false, error: error.message };
   return { success: true, data: (data ?? []) as WorkspaceLlmConfigWithProvider[] };
