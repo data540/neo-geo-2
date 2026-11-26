@@ -14,7 +14,6 @@ const LLM_OPTIONS = [
   { value: "all", label: "All LLMs" },
   { value: "chatgpt", label: "ChatGPT" },
   { value: "gemini", label: "Gemini" },
-  { value: "perplexity", label: "Perplexity" },
 ];
 
 export function LlmSwitcher() {

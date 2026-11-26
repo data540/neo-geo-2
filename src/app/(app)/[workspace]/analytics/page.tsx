@@ -225,7 +225,8 @@ export default async function AnalyticsPage({ params, searchParams }: Props) {
     ga4ByLlm.set(r.llm_key, acc);
   }
 
-  const llmKeys: LlmProviderKey[] = ["chatgpt", "gemini", "perplexity"];
+  // Perplexity oculto desde 2026-11-26 (ya no se monitoriza)
+  const llmKeys: LlmProviderKey[] = ["chatgpt", "gemini"];
   const cpaRows: LlmCpaRow[] = llmKeys.map((key) => {
     const ga4 = ga4ByLlm.get(key) ?? { conversions: 0, sessions: 0 };
     const geoCost = costByLlm.get(key) ?? 0;

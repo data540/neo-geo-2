@@ -64,9 +64,10 @@ export default async function PromptsPage({ params, searchParams }: Props) {
   // LLMs habilitados del workspace
   const { data: llmConfigs } = await supabase
     .from("workspace_llm_config")
-    .select("llm_provider_id, llm_providers!inner(key, name)")
+    .select("llm_provider_id, llm_providers!inner(key, name, enabled)")
     .eq("workspace_id", workspace.id)
-    .eq("enabled", true);
+    .eq("enabled", true)
+    .eq("llm_providers.enabled", true);
 
   const enabledLlms: EnabledLlm[] = (llmConfigs ?? []).map((c) => {
     const provider = c.llm_providers as unknown as { key: string; name: string };

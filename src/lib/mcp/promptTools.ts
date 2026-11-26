@@ -574,7 +574,7 @@ export const PROMPT_TOOLS: McpTool[] = [
         },
         llm_provider: {
           type: "string",
-          enum: ["chatgpt", "gemini", "perplexity"],
+          enum: ["chatgpt", "gemini"],
           description: "Filtra por proveedor. Omitir para el agregado de todos.",
         },
         country: {

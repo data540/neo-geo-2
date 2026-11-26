@@ -9,7 +9,7 @@ const geist = Geist({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Mentio - AI Visibility",
   description:
-    "Monitoriza cómo aparece tu marca en respuestas de ChatGPT, Claude, Gemini y Perplexity",
+    "Monitoriza cómo aparece tu marca en respuestas de ChatGPT y AI Overviews (Gemini)",
 };
 
 export default function RootLayout({ children }: { readonly children: React.ReactNode }) {
