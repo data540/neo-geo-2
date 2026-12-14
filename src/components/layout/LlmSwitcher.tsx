@@ -38,7 +38,8 @@ export function LlmSwitcher() {
   );
 
   return (
-    <Select value={currentLlm} onValueChange={handleLlmChange}>
+    // `items` hace que el botón muestre la etiqueta ("All LLMs") y no el valor ("all").
+    <Select value={currentLlm} onValueChange={handleLlmChange} items={LLM_OPTIONS}>
       <SelectTrigger className="h-8 w-[150px] text-xs border-slate-200 font-medium">
         <SelectValue placeholder="All LLMs" />
       </SelectTrigger>

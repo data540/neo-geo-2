@@ -66,7 +66,13 @@ export function FiltersPanel({ workspaceSlug, userRole }: FiltersPanelProps) {
     <div className="space-y-3">
       <div>
         <p className="text-xs font-medium text-slate-400 uppercase tracking-wide mb-1.5">Filtros</p>
-        <Select value={currentCountry} onValueChange={handleCountryChange} disabled={lockedToSpain}>
+        {/* `items` hace que el botón muestre la etiqueta ("Todos los países") y no el valor ("all"). */}
+        <Select
+          value={currentCountry}
+          onValueChange={handleCountryChange}
+          disabled={lockedToSpain}
+          items={countries.map((c) => ({ value: c.code, label: c.label }))}
+        >
           <SelectTrigger className="h-8 text-xs border-slate-200">
             <SelectValue placeholder="País" />
           </SelectTrigger>
@@ -80,7 +86,7 @@ export function FiltersPanel({ workspaceSlug, userRole }: FiltersPanelProps) {
         </Select>
         {lockedToSpain && (
           <p className="mt-1.5 text-[11px] leading-snug text-slate-400">
-            Mercado Espana fijado para este workspace.
+            Mercado España fijado para este workspace.
           </p>
         )}
       </div>

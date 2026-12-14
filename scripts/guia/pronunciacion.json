@@ -1,0 +1,31 @@
+{
+  "_ayuda": "Cómo debe sonar cada término en la voz de los vídeos. Solo cambia el texto que se envía a Fish Audio; la guía escrita no se toca. Se busca la palabra entera, sin distinguir mayúsculas, y primero los términos más largos. Escribe el valor tal como se leería en español, con tildes donde va el acento. Probar: node scripts/guia/muestra.mjs \"frase\". Regrabar: pnpm guia <vídeo>.",
+
+  "_seccion_app": "--- App y menú ---",
+  "Mentio": "Méntio",
+  "Company Bio": "cómpani báio",
+  "Dashboard": "dáshbord",
+  "GEO Research": "geo risérch",
+  "Competitors": "compétitors",
+  "Prompts": "prómts",
+  "prompts": "prómts",
+  "Prompt": "prómt",
+  "prompt": "prómt",
+  "workspace": "uórspeis",
+  "Market Share": "márket shéar",
+  "Top Competidores": "top competidores",
+  "Generate from URL": "yénereit from u erre ele",
+  "Edit": "édit",
+  "Save": "séiv",
+
+  "_seccion_motores": "--- Motores e IA ---",
+  "ChatGPT": "chat ge pe té",
+  "CHATGPT": "chat ge pe té",
+  "Gemini": "yémini",
+  "LLMs": "ele ele emes",
+  "LLM": "ele ele eme",
+  "IA": "I. A.",
+
+  "_seccion_otros": "--- Otros ---",
+  "Excel": "éxel"
+}

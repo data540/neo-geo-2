@@ -45,11 +45,11 @@ export function AddCompetitorForm({ workspaceId }: Props) {
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <Label htmlFor="name">Nombre</Label>
-          <Input id="name" name="name" placeholder="ej. ESCAC" required disabled={loading} />
+          <Input id="name" name="name" placeholder="ej. Acme" required disabled={loading} />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="domain">Dominio</Label>
-          <Input id="domain" name="domain" placeholder="ej. escac.es" disabled={loading} />
+          <Input id="domain" name="domain" placeholder="ej. acme.com" disabled={loading} />
         </div>
       </div>
 
@@ -60,7 +60,7 @@ export function AddCompetitorForm({ workspaceId }: Props) {
         <Input
           id="aliases"
           name="aliases"
-          placeholder="ej. Escuela Superior de Cinema"
+          placeholder="ej. Acme Corp, Acme Group"
           disabled={loading}
         />
       </div>

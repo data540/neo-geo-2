@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
   acceptPromptsAction,
@@ -38,6 +38,22 @@ interface Props {
 
 function getStorageKey(workspaceId: string) {
   return `neo-geo:active-research-session:${workspaceId}`;
+}
+
+/**
+ * Una action que lanza (p. ej. OpenRouter sin saldo) no debe dejar el asistente en «Generando…»
+ * para siempre: se convierte en un error que se muestra con toast.
+ */
+async function safeAction<T>(fn: () => Promise<T>): Promise<T | { success: false; error: string }> {
+  try {
+    return await fn();
+  } catch (e) {
+    console.error("[GeoResearchWizard]", e);
+    return {
+      success: false,
+      error: "La IA no ha respondido. Inténtalo de nuevo en unos minutos o avisa al administrador.",
+    };
+  }
 }
 
 export function GeoResearchWizard({
@@ -107,7 +123,7 @@ export function GeoResearchWizard({
     setLoading(true);
     setCategory((formData.get("category") as string) || "");
 
-    const result = await generatePromptsAction(formData);
+    const result = await safeAction(() => generatePromptsAction(formData));
     setLoading(false);
 
     if (!result.success) {
@@ -125,7 +141,9 @@ export function GeoResearchWizard({
     setLoading(true);
     setSelectedIds(ids);
 
-    const result = await auditCoverageAction(workspaceId, sessionId, brandName, category);
+    const result = await safeAction(() =>
+      auditCoverageAction(workspaceId, sessionId, brandName, category)
+    );
     setLoading(false);
 
     if (!result.success) {
@@ -141,7 +159,9 @@ export function GeoResearchWizard({
     if (!sessionId) return;
     setLoading(true);
 
-    const result = await prioritizePromptsAction(workspaceId, sessionId, selectedIds.length);
+    const result = await safeAction(() =>
+      prioritizePromptsAction(workspaceId, sessionId, selectedIds.length)
+    );
     setLoading(false);
 
     if (!result.success) {
@@ -156,7 +176,7 @@ export function GeoResearchWizard({
   async function handleAutoAll(formData: FormData) {
     setCategory((formData.get("category") as string) || "");
 
-    const result = await runFullAutoResearchAction(formData);
+    const result = await safeAction(() => runFullAutoResearchAction(formData));
 
     if (!result.success) {
       toast.error(result.error ?? "Error al ejecutar auto-generación");
@@ -189,11 +209,13 @@ export function GeoResearchWizard({
     if (!sessionId) return;
     setLoading(true);
 
-    const result = await acceptPromptsAction({
-      workspaceId,
-      sessionId,
-      selectedIds: candidateIds,
-    });
+    const result = await safeAction(() =>
+      acceptPromptsAction({
+        workspaceId,
+        sessionId,
+        selectedIds: candidateIds,
+      })
+    );
 
     setLoading(false);
 
@@ -221,9 +243,7 @@ export function GeoResearchWizard({
           <WizardStepIndicator currentStep={1} />
         </div>
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-6">
-          <h2 className="text-base font-semibold text-slate-900 mb-6">
-            Generando prompts con IA
-          </h2>
+          <h2 className="text-base font-semibold text-slate-900 mb-6">Generando prompts con IA</h2>
           <PipelineProgressPanel
             sessionId={pipelineSessionId}
             workspaceId={workspaceId}

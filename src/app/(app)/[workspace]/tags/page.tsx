@@ -50,7 +50,7 @@ export default async function TagsPage({ params }: Props) {
       <TagsManagementPanel
         workspaceId={workspace.id}
         initialTags={tags}
-        canManage={membership.role !== "viewer"}
+        canManage={membership.role === "owner" || membership.role === "admin"}
       />
     </div>
   );

@@ -102,7 +102,7 @@ export function ResearchContextForm({
             id="domain"
             name="domain"
             defaultValue={defaultValues.domain}
-            placeholder="ej. aerolinea.com"
+            placeholder="ej. tumarca.com"
             disabled={loading}
           />
         </div>
@@ -143,7 +143,7 @@ export function ResearchContextForm({
             name="location"
             defaultValue={defaultValues.location ?? ""}
             maxLength={100}
-            placeholder="ej. Madrid, Barcelona, Bogota"
+            placeholder="ej. Madrid, Barcelona, Valencia"
             disabled={anyLoading}
           />
         </div>
@@ -206,7 +206,7 @@ export function ResearchContextForm({
           id="competitors"
           name="competitors"
           defaultValue={defaultValues.competitors.join(", ")}
-          placeholder="ej. Iberia, Vueling, Avianca, LATAM"
+          placeholder="ej. Competidor A, Competidor B"
           disabled={anyLoading}
         />
       </div>

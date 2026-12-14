@@ -1,8 +1,10 @@
 import { notFound, redirect } from "next/navigation";
+import { GuideProvider } from "@/components/guia/GuideContext";
+import { GuideShell } from "@/components/guia/GuideShell";
 import { AppSidebar } from "@/components/layout/AppSidebar";
-import { LlmSwitcher } from "@/components/layout/LlmSwitcher";
 import { isMcpBlocked } from "@/lib/auth/mcpAccess";
 import { isSuperAdmin } from "@/lib/auth/superAdmin";
+import { loadGuideFiles } from "@/lib/guia/load";
 import { createClient } from "@/lib/supabase/server";
 import type { Workspace, WorkspaceMemberRole } from "@/types";
 
@@ -63,12 +65,9 @@ export default async function WorkspaceLayout({ children, params }: WorkspaceLay
         isSuperAdmin={isSuperAdmin(user.email)}
         hideMcp={isMcpBlocked(user.email)}
       />
-      <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <header className="h-14 bg-white border-b border-slate-200 flex items-center px-4 gap-3 shrink-0">
-          <LlmSwitcher />
-        </header>
-        <div className="flex-1 flex flex-col min-h-0 overflow-hidden">{children}</div>
-      </main>
+      <GuideProvider files={loadGuideFiles()} workspaceSlug={slug}>
+        <GuideShell>{children}</GuideShell>
+      </GuideProvider>
     </div>
   );
 }
