@@ -41,7 +41,7 @@ export default function LoginPage() {
   return (
     <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Iniciar sesion</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Iniciar sesión</h1>
         <p className="text-slate-500 text-sm mt-1">Accede a tu cuenta de Mentio</p>
       </div>
 
@@ -60,7 +60,7 @@ export default function LoginPage() {
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="password">Contrasena</Label>
+          <Label htmlFor="password">Contraseña</Label>
           <Input
             id="password"
             type="password"
@@ -83,15 +83,15 @@ export default function LoginPage() {
               Entrando...
             </>
           ) : (
-            "Iniciar sesion"
+            "Iniciar sesión"
           )}
         </Button>
       </form>
 
       <p className="mt-4 text-center text-sm text-slate-500">
-        No tienes cuenta?{" "}
+        ¿No tienes cuenta?{" "}
         <Link href="/register" className="text-indigo-600 hover:underline font-medium">
-          Registrate
+          Regístrate
         </Link>
       </p>
     </div>

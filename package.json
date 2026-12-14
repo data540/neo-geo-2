@@ -24,7 +24,8 @@
     "backfill:mentions": "tsx scripts/backfill-mention-types.ts",
     "backfill:sentiment": "tsx scripts/backfill-sentiment-llm.ts",
     "backfill:position": "tsx scripts/backfill-position-llm.ts",
-    "mcp:key": "tsx scripts/generate-mcp-key.ts"
+    "mcp:key": "tsx scripts/generate-mcp-key.ts",
+    "test": "node --import tsx --test src/lib/guia/guide.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.94.0",

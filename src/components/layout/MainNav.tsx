@@ -2,6 +2,7 @@
 
 import {
   BarChart3,
+  BookOpen,
   Building2,
   Globe,
   LayoutDashboard,
@@ -37,6 +38,7 @@ const getNavItems = (slug: string) => [
   { href: `/${slug}/competitors`, label: "Competitors", icon: Swords },
   { href: `/${slug}/analytics`, label: "Analytics", icon: BarChart3 },
   { href: `/${slug}/team`, label: "Team", icon: Users },
+  { href: `/${slug}/guia`, label: "Guía", icon: BookOpen },
   // Solo el rol 'owner' ve la administración del workspace.
   { href: `/${slug}/settings`, label: "Settings", icon: Settings, ownerOnly: true },
   { href: `/${slug}/admin`, label: "Admin", icon: ShieldCheck, ownerOnly: true },

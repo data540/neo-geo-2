@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import type { Workspace, WorkspaceMemberRole } from "@/types";
 import { FiltersPanel } from "./FiltersPanel";
 import { MainNav } from "./MainNav";
+import { SignOutButton } from "./SignOutButton";
 import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
 
 interface AppSidebarProps {
@@ -69,6 +70,11 @@ export function AppSidebar({
           <FiltersPanel workspaceSlug={currentWorkspace.slug} userRole={userRole} />
         </div>
       )}
+
+      {/* Sign out */}
+      <div className="border-t border-slate-100 p-2">
+        <SignOutButton collapsed={collapsed} />
+      </div>
 
       {/* Collapse button */}
       <button

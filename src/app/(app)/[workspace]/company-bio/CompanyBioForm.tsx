@@ -592,9 +592,7 @@ export function CompanyBioForm({
                     {profile.businessOverview.valueProposition}
                   </p>
                 ) : (
-                  <EmptyText>
-                    Generate from URL to derive a passenger-focused value proposition.
-                  </EmptyText>
+                  <EmptyText>Generate from URL to derive the brand value proposition.</EmptyText>
                 )}
               </div>
             </div>
@@ -625,7 +623,7 @@ export function CompanyBioForm({
                     {profile.businessModelRevenue.pricingStrategy}
                   </p>
                 ) : (
-                  <EmptyText>Generate from URL to infer the airline pricing strategy.</EmptyText>
+                  <EmptyText>Generate from URL to infer the pricing strategy.</EmptyText>
                 )}
               </div>
               <div>
@@ -642,7 +640,7 @@ export function CompanyBioForm({
                 ) : (
                   <VisualListGrid
                     items={profile.businessModelRevenue.revenueStreams}
-                    empty="Generate from URL to infer airline revenue streams."
+                    empty="Generate from URL to infer revenue streams."
                   />
                 )}
               </div>
@@ -702,7 +700,7 @@ export function CompanyBioForm({
           <SectionShell
             icon={ShieldCheck}
             title="User Experience & Content"
-            hint="Passenger experience and content strategy signals"
+            hint="Customer experience and content strategy signals"
           >
             <div className="grid gap-3 md:grid-cols-2">
               <div className="rounded-lg border border-slate-200 bg-white p-4">
@@ -722,7 +720,7 @@ export function CompanyBioForm({
                     {profile.userExperienceContent.userExperience}
                   </p>
                 ) : (
-                  <EmptyText>Generate from URL to derive passenger experience signals.</EmptyText>
+                  <EmptyText>Generate from URL to derive customer experience signals.</EmptyText>
                 )}
               </div>
               <div className="rounded-lg border border-slate-200 bg-white p-4">
@@ -744,7 +742,7 @@ export function CompanyBioForm({
                     {profile.userExperienceContent.contentStrategy}
                   </p>
                 ) : (
-                  <EmptyText>Generate from URL to derive operational content strategy.</EmptyText>
+                  <EmptyText>Generate from URL to derive the content strategy.</EmptyText>
                 )}
               </div>
             </div>
@@ -777,7 +775,7 @@ export function CompanyBioForm({
           <SectionShell
             icon={Users}
             title="Target Audience"
-            hint="Passenger segments and service needs"
+            hint="Customer segments and their needs"
           >
             {editing ? (
               <TextEditor
@@ -799,7 +797,7 @@ export function CompanyBioForm({
           <SectionShell
             icon={Boxes}
             title="Products & Services"
-            hint="Passenger-facing airline products and services"
+            hint="Products and services offered to customers"
           >
             {editing ? (
               <ListEditor
@@ -814,16 +812,12 @@ export function CompanyBioForm({
             ) : (
               <VisualListGrid
                 items={profile.productsServices}
-                empty="Generate from URL to infer passenger products and services."
+                empty="Generate from URL to infer products and services."
               />
             )}
           </SectionShell>
 
-          <SectionShell
-            icon={Bolt}
-            title="Key Features"
-            hint="Operationally important passenger features"
-          >
+          <SectionShell icon={Bolt} title="Key Features" hint="Features that set the brand apart">
             {editing ? (
               <ListEditor
                 value={profile.keyFeatures}
@@ -837,7 +831,7 @@ export function CompanyBioForm({
             ) : (
               <VisualListGrid
                 items={profile.keyFeatures}
-                empty="Generate from URL to derive key airline features."
+                empty="Generate from URL to derive key features."
               />
             )}
           </SectionShell>

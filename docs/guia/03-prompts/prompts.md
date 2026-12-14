@@ -2,6 +2,7 @@
 id: prompts
 titulo: Prompts
 seccion: prompts
+orden: 1
 video: /guia/03-prompts.mp4
 duracion: ~2,5 min
 actualizado: 2026-12-11

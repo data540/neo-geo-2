@@ -335,7 +335,7 @@ export function TagsManagementPanel({ workspaceId, initialTags, canManage }: Pro
 
         {!canManage && (
           <p className="text-xs text-slate-500 italic">
-            Necesitas rol owner, admin o member para gestionar etiquetas.
+            Necesitas rol owner o admin para gestionar etiquetas.
           </p>
         )}
       </section>

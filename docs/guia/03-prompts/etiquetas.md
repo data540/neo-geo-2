@@ -2,6 +2,7 @@
 id: etiquetas
 titulo: Etiquetas
 seccion: tags
+orden: 2
 actualizado: 2026-12-11
 ---
 

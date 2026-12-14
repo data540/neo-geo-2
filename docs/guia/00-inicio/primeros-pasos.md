@@ -2,6 +2,7 @@
 id: primeros-pasos
 titulo: Primeros pasos
 seccion: (todas)
+orden: 1
 video: /guia/00-primeros-pasos.mp4
 duracion: ~1,5 min
 actualizado: 2026-12-11
@@ -19,9 +20,9 @@ Lo primero que haces el primer día: entrar en Mentio, elegir el workspace de tu
 ## Paso a paso
 
 ### 1. Inicia sesión
-**Texto:** Abre Mentio, escribe tu **Email** y tu **Contrasena** y pulsa **Iniciar sesion**. Si todavía no tienes cuenta, pulsa **Registrate**, rellena **Nombre completo**, **Email** y **Contraseña** (mínimo 8 caracteres) y pulsa **Crear cuenta gratis**.
+**Texto:** Abre Mentio, escribe tu **Email** y tu **Contraseña** y pulsa **Iniciar sesión**. Si todavía no tienes cuenta, pulsa **Regístrate**, rellena **Nombre completo**, **Email** y **Contraseña** (mínimo 8 caracteres) y pulsa **Crear cuenta gratis**.
 **Voz:** «Bienvenido a Mentio. Para entrar, escribe tu email y tu contraseña y pulsa Iniciar sesión.»
-**Pantalla:** pantalla de login → escribir email → escribir contraseña → clic en «Iniciar sesion».
+**Pantalla:** pantalla de login → escribir email → escribir contraseña → clic en «Iniciar sesión».
 
 ### 2. Elige el workspace
 **Texto:** Un **workspace** es una marca monitorizada. Si tienes acceso a varios, elige uno en **Selecciona un workspace** o, ya dentro, en el selector de la parte de arriba del menú lateral. Todas las secciones muestran los datos de ese workspace.
@@ -42,6 +43,9 @@ Lo primero que haces el primer día: entrar en Mentio, elegir el workspace de tu
 **Texto:** En cada sección, el botón **?** de la cabecera abre su guía en un panel a la derecha, con el vídeo si lo hay. La guía completa está en **Guía**.
 **Voz:** «Y si tienes dudas en cualquier pantalla, pulsa el botón de interrogación: se abre la guía de esa sección a la derecha.»
 **Pantalla:** clic en «?» → se abre el panel de la guía → cerrarlo.
+
+## Cerrar sesión
+Pulsa **Cerrar sesión**, abajo del todo en el menú lateral. Hazlo siempre si usas un ordenador compartido.
 
 ## Cómo comprobar que ha ido bien
 Ves el menú lateral con el nombre de tu marca arriba y, en **Dashboard**, los datos de tu marca.
