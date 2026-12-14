@@ -43,8 +43,8 @@ export default async function PromptResearchPage({ params }: Props) {
             <h1 className="text-xl font-bold text-slate-900">GEO Research</h1>
           </div>
           <p className="text-sm text-slate-500">
-            Genera un mapa de preguntas reales que los usuarios harían a ChatGPT, Gemini o Claude
-            antes de elegir una marca en tu categoría.{" "}
+            Genera un mapa de preguntas reales que los usuarios harían a ChatGPT o Gemini antes de
+            elegir una marca en tu categoría.{" "}
             {hasKb && (
               <span className="text-indigo-700 font-medium">
                 Recomendaciones respaldadas por base de conocimiento experta.

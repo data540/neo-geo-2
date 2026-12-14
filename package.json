@@ -25,7 +25,8 @@
     "backfill:sentiment": "tsx scripts/backfill-sentiment-llm.ts",
     "backfill:position": "tsx scripts/backfill-position-llm.ts",
     "mcp:key": "tsx scripts/generate-mcp-key.ts",
-    "test": "node --import tsx --test src/lib/guia/guide.test.ts"
+    "test": "node --import tsx --test src/lib/guia/guide.test.ts",
+    "guia": "node scripts/guia/record.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.94.0",
@@ -65,6 +66,7 @@
     "@types/react-dom": "^19",
     "dotenv": "^17.4.2",
     "pg": "^8.20.0",
+    "playwright-core": "^1.66.0",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
     "typescript": "^5"

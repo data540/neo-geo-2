@@ -64,3 +64,7 @@ supabase/.temp/
 # local-only repo copies
 /neo-geo/
 /neo-geo-2-prod/
+
+# Guía: grabador de vídeos (temporales y caché de voz)
+scripts/guia/.tmp
+scripts/guia/.cache

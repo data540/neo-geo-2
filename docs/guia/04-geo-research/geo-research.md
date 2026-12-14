@@ -2,7 +2,6 @@
 id: geo-research
 titulo: GEO Research
 seccion: prompt-research
-video: /guia/04-geo-research.mp4
 duracion: ~2,5 min
 actualizado: 2026-12-11
 ---

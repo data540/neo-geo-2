@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { inngest } from "@/inngest/client";
 import { generatePromptCandidates } from "@/lib/geo/conversationalPromptGenerator";
 import { auditPromptCoverage } from "@/lib/geo/promptCoverageAuditor";
 import { prioritizePrompts } from "@/lib/geo/promptPrioritizer";
@@ -9,7 +10,6 @@ import {
   prepareInitialContext,
   retrievePhaseKnowledge,
 } from "@/lib/geo/promptResearchSkill";
-import { inngest } from "@/inngest/client";
 import {
   filterBlockedTexts,
   isBrandRestrictedWorkspace,
@@ -65,8 +65,20 @@ export async function generatePromptsAction(
   const canManage = await requireManage(workspaceId);
   if (!canManage) return { success: false, error: "Sin permisos" };
 
-  const knowledgeChunks = await retrievePhaseKnowledge("generator", researchInput);
-  const candidates = await generatePromptCandidates(researchInput, knowledgeChunks);
+  let candidates: Awaited<ReturnType<typeof generatePromptCandidates>>;
+  try {
+    const knowledgeChunks = await retrievePhaseKnowledge("generator", researchInput);
+    candidates = await generatePromptCandidates(researchInput, knowledgeChunks);
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    console.error("[generatePrompts] generation failed:", message);
+    return {
+      success: false,
+      error: /\b402\b|Insufficient credits/i.test(message)
+        ? "No se pudieron generar los prompts: OpenRouter no tiene saldo. Avisa al administrador."
+        : "No se pudieron generar los prompts: la IA no ha respondido. Inténtalo de nuevo en unos minutos.",
+    };
+  }
 
   const sessionId = crypto.randomUUID();
   const supabase = await createClient();
