@@ -49,8 +49,8 @@ export const signIn = async (h, demo) => {
 };
 
 /** Abre una sección del workspace y espera a que cargue (no se graba si va en setup). */
-export const open = async (h, demo, section) => {
-  await h.page.goto(`${demo}/${WS}/${section}`, { waitUntil: 'networkidle' });
+export const open = async (h, demo, section, ws = WS) => {
+  await h.page.goto(`${demo}/${ws}/${section}`, { waitUntil: 'networkidle' });
   await h.wait(800);
 };
 

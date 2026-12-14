@@ -2,7 +2,8 @@
 id: geo-research
 titulo: GEO Research
 seccion: prompt-research
-duracion: ~2,5 min
+video: /guia/04-geo-research.mp4
+duracion: ~1 min
 actualizado: 2026-12-11
 ---
 
@@ -20,7 +21,7 @@ Un asistente de cuatro pasos (**Contexto**, **Candidatos**, **Cobertura** y **Pr
 ### 1. Contexto de la marca
 1. Revisa los campos. Si ves **Contexto pre-rellenado**, vienen de la Company Bio y de Competidores: **Nombre de la marca**, **Dominio web**, **Descripción de la marca**, **País**, **Ciudad o mercado principal**, **Segmento de operaciones**, **Productos y servicios principales**, **Audiencia objetivo** y **Diferenciadores de la marca**.
 2. Elige el **Número de prompts a generar** (de 15 a 60).
-3. Pulsa **Generar prompts candidatos**. Tarda hasta 30 segundos (**Generando prompts con IA…**).
+3. Pulsa **Generar prompts candidatos**. Puede tardar uno o dos minutos (**Generando prompts con IA…**). Si la IA no responde, verás un aviso: vuelve a intentarlo más tarde.
    - Atajo: **🪄 Auto-generar todo** hace los cuatro pasos seguidos y te deja directamente en el último. Mientras trabaja ves el progreso; puedes pararlo con **Cancelar generación**.
 
 ### 2. Prompts candidatos generados
@@ -43,24 +44,24 @@ Un asistente de cuatro pasos (**Contexto**, **Candidatos**, **Cobertura** y **Pr
 - **«No se encontraron candidatos seleccionados»** No marcaste ninguno antes de continuar.
 
 ## Guion del vídeo
-Vídeo: `/guia/04-geo-research.mp4` · 2,5 min · demo: workspace Bwin. Generar solo 15 candidatos y no activar ninguno.
+Vídeo: `/guia/04-geo-research.mp4` · ~1 min · demo: workspace Ocaso. Solo se recorre el paso 1 y se explican los pasos 2–4 sobre el indicador; no se pulsa «Generar» (no se llama a la IA ni se guarda nada).
 
 ### Escena 1 — El contexto
 **Voz:** «GEO Research crea preguntas para tu marca con ayuda de la IA. El primer paso ya viene relleno con la ficha de tu marca y tus competidores; revísalo.»
 **Pantalla:** menú → GEO Research → resaltar «Contexto pre-rellenado» → bajar por los campos.
 
 ### Escena 2 — Generar candidatos
-**Voz:** «Elige cuántas preguntas quieres y pulsa Generar prompts candidatos. Tarda unos segundos.»
-**Pantalla:** poner el número en 15 → clic en «Generar prompts candidatos» → esperar a las tarjetas.
+**Voz:** «Elige cuántas preguntas quieres y pulsa Generar prompts candidatos. La IA tarda uno o dos minutos.»
+**Pantalla:** bajar al deslizador «Número de prompts a generar» → ponerlo en 15 → resaltar «Generar prompts candidatos» sin pulsarlo.
 
 ### Escena 3 — Elegir candidatos
-**Voz:** «Cada tarjeta indica en qué etapa de la compra está la pregunta y su prioridad. Marca las que te interesen.»
-**Pantalla:** resaltar una tarjeta (Top/Middle/Bottom, Prioridad) → marcar tres → resaltar «Auditar cobertura».
+**Voz:** «En el paso Candidatos verás una tarjeta por pregunta, con su etapa de compra y su prioridad. Marca las que te interesen.»
+**Pantalla:** subir arriba → resaltar el paso 2 «Candidatos» del indicador.
 
 ### Escena 4 — Cobertura
-**Voz:** «La auditoría te dice qué temas quedan sin cubrir y qué preguntas sobran por débiles o repetidas.»
-**Pantalla:** clic en «Auditar cobertura» → resaltar Huecos de cobertura → Prompts débiles o duplicados.
+**Voz:** «En Cobertura, la auditoría te dice qué temas quedan sin cubrir y qué preguntas sobran por débiles o repetidas.»
+**Pantalla:** resaltar el paso 3 «Cobertura».
 
 ### Escena 5 — Activar
-**Voz:** «Por último, las preguntas salen ordenadas por prioridad. Marca las que quieras y pulsa Activar: se monitorizarán desde mañana.»
-**Pantalla:** clic en «Continuar → Priorizar prompts» → resaltar Riesgo alto → resaltar «Activar» sin pulsarlo.
+**Voz:** «Por último, en Priorizar las preguntas salen ordenadas por prioridad. Marca las que quieras y pulsa Activar: se monitorizarán desde mañana.»
+**Pantalla:** resaltar el paso 4 «Priorizar».
