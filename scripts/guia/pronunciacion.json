@@ -19,11 +19,12 @@
   "Save": "séiv",
 
   "_seccion_motores": "--- Motores e IA ---",
-  "ChatGPT": "chat ye pe té",
+  "ChatGPT": "chat ge pe té",
+  "CHATGPT": "chat ge pe té",
   "Gemini": "yémini",
   "LLMs": "ele ele emes",
   "LLM": "ele ele eme",
-  "IA": "i a",
+  "IA": "I. A.",
 
   "_seccion_otros": "--- Otros ---",
   "Excel": "éxel"
