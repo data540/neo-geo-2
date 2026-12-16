@@ -1,3 +1,4 @@
+import { collectionFetch } from "@/lib/collectionPause";
 // Minimal SerpAPI wrapper used by the weekly AI Overview / AI Mode refresh.
 // AI Overview is returned by engine=google; AI Mode is a separate surface and
 // must be queried with engine=google_ai_mode.
@@ -94,7 +95,7 @@ async function fetchAiOverview(
     params.set("hl", localization.hl);
   }
 
-  const res = await fetch(`https://serpapi.com/search.json?${params.toString()}`, {
+  const res = await collectionFetch(`https://serpapi.com/search.json?${params.toString()}`, {
     method: "GET",
     headers: { Accept: "application/json" },
     signal: AbortSignal.timeout(15_000),
@@ -148,7 +149,7 @@ async function fetchAiMode(
     params.set("hl", localization.hl);
   }
 
-  const res = await fetch(`https://serpapi.com/search.json?${params.toString()}`, {
+  const res = await collectionFetch(`https://serpapi.com/search.json?${params.toString()}`, {
     method: "GET",
     headers: { Accept: "application/json" },
     signal: AbortSignal.timeout(30_000),

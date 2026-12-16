@@ -1,3 +1,4 @@
+import { isCollectionEnabled } from "@/lib/collectionPause";
 /**
  * Cron de ejecución de prompts SIN Inngest. Lo llama pg_cron (Supabase) cada
  * 5 minutos en la franja de la mañana (migración 0050). Cada llamada procesa
@@ -47,6 +48,11 @@ export async function POST(request: Request) {
   }
   if (!provided || !safeEqual(provided, expected)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  if (!isCollectionEnabled()) {
+    console.info('[cron-run-prompts] skipped: collection_paused');
+    return NextResponse.json({ skipped: 'collection_paused' });
   }
 
   // Corte: si en la última hora OpenRouter devolvió error de presupuesto/saldo,

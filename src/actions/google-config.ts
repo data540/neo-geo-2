@@ -1,5 +1,6 @@
 "use server";
 
+import { COLLECTION_PAUSED_MESSAGE, isCollectionEnabled } from "@/lib/collectionPause";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { inngest } from "@/inngest/client";
@@ -56,6 +57,7 @@ export async function updateGoogleConfigAction(input: unknown): Promise<ActionRe
 
 // Dispara el refresco manual de datos Google para este workspace.
 export async function triggerGoogleRefreshAction(workspaceId: string): Promise<ActionResult> {
+  if (!isCollectionEnabled()) return { success: false, error: COLLECTION_PAUSED_MESSAGE };
   const supabase = await createClient();
   const { data: canManage } = await supabase.rpc("can_manage_workspace", {
     p_workspace_id: workspaceId,

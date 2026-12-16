@@ -1,3 +1,4 @@
+import { collectionFetch } from "@/lib/collectionPause";
 import { z } from "zod";
 import type { PromptCandidate, RetrievedChunk } from "@/types";
 import { candidateSchema } from "./conversationalPromptGenerator";
@@ -19,7 +20,7 @@ CANDIDATOS:
 `;
 
 async function callNormalizerWithRetry(promptText: string, attempt: number): Promise<string> {
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  const response = await collectionFetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,

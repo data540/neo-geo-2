@@ -1,3 +1,4 @@
+import { collectionFetch } from "@/lib/collectionPause";
 import type {
   PrioritizedPrompt,
   PromptCandidate,
@@ -11,7 +12,7 @@ const MODEL_PRIORITIZER = "openai/gpt-4.1-mini";
 const MAX_RETRIES = 2;
 
 async function callPrioritizer(promptText: string): Promise<string> {
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  const response = await collectionFetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,

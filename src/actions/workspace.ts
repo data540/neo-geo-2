@@ -1,5 +1,6 @@
 "use server";
 
+import { COLLECTION_PAUSED_MESSAGE, isCollectionEnabled } from "@/lib/collectionPause";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { extractBrandProfile } from "@/lib/geo/extractBrandProfile";
@@ -126,6 +127,8 @@ export async function createWorkspaceAction(
     workspace_id: workspace.id,
   });
 
+  if (!isCollectionEnabled()) return { success: true, data: { slug } };
+
   // 5. Generar prompts personalizados con Claude (~3-5s)
   const promptTexts = await generateWorkspacePrompts({
     brandName,
@@ -192,6 +195,7 @@ export async function createWorkspaceAction(
 export async function extractBrandProfileAction(
   workspaceId: string
 ): Promise<ActionResult<CompanyBioProfile>> {
+  if (!isCollectionEnabled()) return { success: false, error: COLLECTION_PAUSED_MESSAGE };
   const supabase = await createClient();
 
   const { data: canManage } = await supabase.rpc("can_manage_workspace", {

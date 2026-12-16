@@ -1,3 +1,4 @@
+import { isCollectionEnabled } from "@/lib/collectionPause";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { inngest } from "@/inngest/client";
 import { isAirEuropaWorkspace } from "@/lib/workspace-country";
@@ -35,6 +36,8 @@ export const runPromptScheduled = inngest.createFunction(
     triggers: [{ event: "prompt/run.scheduled" }],
   },
   async ({ step }) => {
+    if (!isCollectionEnabled()) return { skipped: true, reason: "collection_paused" };
+
     const supabase = getServiceClient();
 
     const configs = await step.run("fetch-llm-configs", async () => {

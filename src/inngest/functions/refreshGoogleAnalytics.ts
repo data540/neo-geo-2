@@ -1,3 +1,4 @@
+import { isCollectionEnabled } from "@/lib/collectionPause";
 // Refresca los datos de Google Search Console (GSC) y GA4 para todos los
 // workspaces que tengan configurado gsc_site_url y/o ga4_property_id.
 //
@@ -43,6 +44,8 @@ export const refreshGoogleAnalytics = inngest.createFunction(
     retries: 1,
   },
   async ({ step }) => {
+    if (!isCollectionEnabled()) return { skipped: true, reason: "collection_paused" };
+
     if (!hasGoogleServiceAccount()) {
       return { skipped: true, reason: "Service Account de Google no configurada" };
     }

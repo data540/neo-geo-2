@@ -1,3 +1,4 @@
+import { isCollectionEnabled } from "@/lib/collectionPause";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { inngest } from "@/inngest/client";
@@ -27,6 +28,8 @@ export const runPromptManualMulti = inngest.createFunction(
     retries: 2,
   },
   async ({ event, step }) => {
+    if (!isCollectionEnabled()) return { skipped: true, reason: "collection_paused" };
+
     const { promptId, workspaceId, runIds } = event.data as {
       promptId: string;
       workspaceId: string;

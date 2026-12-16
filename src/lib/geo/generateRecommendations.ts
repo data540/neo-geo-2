@@ -1,3 +1,4 @@
+import { collectionFetch } from "@/lib/collectionPause";
 import type { GeoRecommendation, RetrievedChunk } from "@/types";
 
 interface WorkspaceMetricsSummary {
@@ -132,7 +133,7 @@ export async function generateRecommendations(input: GenerateInput): Promise<Geo
     );
   }
 
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  const response = await collectionFetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
