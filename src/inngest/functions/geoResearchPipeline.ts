@@ -1,3 +1,4 @@
+import { isCollectionEnabled } from "@/lib/collectionPause";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { inngest } from "@/inngest/client";
 import { generatePromptCandidates } from "@/lib/geo/conversationalPromptGenerator";
@@ -86,6 +87,8 @@ export const geoResearchPipeline = inngest.createFunction(
     ],
   },
   async ({ event, step }) => {
+    if (!isCollectionEnabled()) return { skipped: true, reason: "collection_paused" };
+
     const { workspaceId, workspaceSlug, sessionId, researchInput, kbRevision, brandProfileRevision } =
       event.data as GeoResearchStartEvent["data"];
 

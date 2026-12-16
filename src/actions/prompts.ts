@@ -1,5 +1,6 @@
 "use server";
 
+import { COLLECTION_PAUSED_MESSAGE, isCollectionEnabled } from "@/lib/collectionPause";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -199,6 +200,7 @@ export async function togglePromptStatusAction(data: unknown): Promise<ActionRes
 }
 
 export async function runPromptNowAction(data: unknown): Promise<ActionResult> {
+  if (!isCollectionEnabled()) return { success: false, error: COLLECTION_PAUSED_MESSAGE };
   const parsed = runPromptSchema.safeParse(data);
   if (!parsed.success) {
     return { success: false, error: "Datos inválidos" };
@@ -342,7 +344,9 @@ export async function createPromptsBulkAction(
 
   let queued = 0;
   let runWarning: string | undefined;
-  if (runAfterImport && insertedPrompts && insertedPrompts.length > 0) {
+  if (runAfterImport && !isCollectionEnabled()) {
+    runWarning = COLLECTION_PAUSED_MESSAGE;
+  } else if (runAfterImport && insertedPrompts && insertedPrompts.length > 0) {
     const service = getServiceClient();
 
     const { data: llmConfigs } = await service
@@ -429,6 +433,7 @@ export async function createPromptsBulkAction(
 export async function runAllPromptsNowAction(
   workspaceId: string
 ): Promise<ActionResult<{ prompts: number; runs: number }>> {
+  if (!isCollectionEnabled()) return { success: false, error: COLLECTION_PAUSED_MESSAGE };
   const canManage = await requireManage(workspaceId);
   if (!canManage) {
     return { success: false, error: "Sin permisos" };
@@ -524,6 +529,7 @@ export async function runPromptsBulkNowAction(
   promptIds: string[],
   workspaceId: string
 ): Promise<ActionResult<{ prompts: number; runs: number }>> {
+  if (!isCollectionEnabled()) return { success: false, error: COLLECTION_PAUSED_MESSAGE };
   const canManage = await requireManage(workspaceId);
   if (!canManage) {
     return { success: false, error: "Sin permisos" };

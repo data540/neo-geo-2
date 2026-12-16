@@ -1,3 +1,4 @@
+import { collectionFetch } from "@/lib/collectionPause";
 import OpenAI from "openai";
 
 const DEFAULT_OPENROUTER_EMBEDDING_MODEL = "openai/text-embedding-3-small";
@@ -36,7 +37,7 @@ async function createOpenRouterEmbeddings(
   const model =
     process.env.OPENROUTER_EMBEDDING_MODEL?.trim() || DEFAULT_OPENROUTER_EMBEDDING_MODEL;
 
-  const response = await fetch("https://openrouter.ai/api/v1/embeddings", {
+  const response = await collectionFetch("https://openrouter.ai/api/v1/embeddings", {
     method: "POST",
     headers: getOpenRouterHeaders(),
     body: JSON.stringify({ model, input, dimensions }),

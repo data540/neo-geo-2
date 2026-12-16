@@ -1,3 +1,4 @@
+import { collectionFetch } from "@/lib/collectionPause";
 import {
   type ExtractedCitation,
   extractCitationsFromOpenRouter,
@@ -62,7 +63,7 @@ export async function runPrompt(input: RunPromptInput): Promise<RunPromptOutput>
     modelOverride,
     getOpenRouterModel(provider)
   );
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  const response = await collectionFetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,

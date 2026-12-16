@@ -1,5 +1,6 @@
 "use server";
 
+import { COLLECTION_PAUSED_MESSAGE, isCollectionEnabled } from "@/lib/collectionPause";
 import { revalidatePath } from "next/cache";
 import { inngest } from "@/inngest/client";
 import { generatePromptCandidates } from "@/lib/geo/conversationalPromptGenerator";
@@ -36,6 +37,7 @@ async function requireManage(workspaceId: string): Promise<boolean> {
 export async function generatePromptsAction(
   formData: FormData
 ): Promise<ActionResult<{ sessionId: string; candidates: PromptCandidate[] }>> {
+  if (!isCollectionEnabled()) return { success: false, error: COLLECTION_PAUSED_MESSAGE };
   const raw = {
     workspaceId: formData.get("workspaceId") as string,
     brandName: formData.get("brandName") as string,
@@ -126,6 +128,7 @@ export async function auditCoverageAction(
   brandName: string,
   category: string
 ): Promise<ActionResult<CoverageAuditResult>> {
+  if (!isCollectionEnabled()) return { success: false, error: COLLECTION_PAUSED_MESSAGE };
   const canManage = await requireManage(workspaceId);
   if (!canManage) return { success: false, error: "Sin permisos" };
 
@@ -187,6 +190,7 @@ export async function prioritizePromptsAction(
   sessionId: string,
   limit: number
 ): Promise<ActionResult<PrioritizedPrompt[]>> {
+  if (!isCollectionEnabled()) return { success: false, error: COLLECTION_PAUSED_MESSAGE };
   const canManage = await requireManage(workspaceId);
   if (!canManage) return { success: false, error: "Sin permisos" };
 
@@ -348,6 +352,7 @@ export async function getInitialContextAction(
 export async function runFullAutoResearchAction(
   formData: FormData
 ): Promise<ActionResult<{ sessionId: string }>> {
+  if (!isCollectionEnabled()) return { success: false, error: COLLECTION_PAUSED_MESSAGE };
   const raw = {
     workspaceId: formData.get("workspaceId") as string,
     brandName: formData.get("brandName") as string,

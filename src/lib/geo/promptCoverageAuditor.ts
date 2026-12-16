@@ -1,3 +1,4 @@
+import { collectionFetch } from "@/lib/collectionPause";
 import type { CoverageAuditResult, PromptCandidate, RetrievedChunk } from "@/types";
 import { COVERAGE_AUDITOR_TEMPLATE } from "./masterPrompts";
 import { formatKnowledgeBlock } from "./promptResearchSkill";
@@ -16,7 +17,7 @@ interface AuditInput {
 }
 
 async function callAuditor(promptText: string): Promise<string> {
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  const response = await collectionFetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,

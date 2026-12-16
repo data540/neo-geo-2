@@ -1,3 +1,4 @@
+import { isCollectionEnabled } from "@/lib/collectionPause";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { inngest } from "@/inngest/client";
 import { extractPotentialCompetitorsFromResponse } from "@/lib/detection/detectBrands";
@@ -208,6 +209,8 @@ export const extractCompetitorsFromPromptRunsDaily = inngest.createFunction(
     triggers: [{ cron: "30 3 * * *" }],
   },
   async ({ step }) => {
+    if (!isCollectionEnabled()) return { skipped: true, reason: "collection_paused" };
+
     const supabase = getServiceClient();
 
     const workspaces = await step.run("fetch-workspaces", async () => {

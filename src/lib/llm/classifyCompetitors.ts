@@ -1,3 +1,4 @@
+import { collectionFetch } from "@/lib/collectionPause";
 export type CompetitorConfidence = "high" | "medium" | "low";
 
 export interface CompetitorCandidateForClassification {
@@ -224,7 +225,7 @@ async function classifyBatch(
   }
 
   const model = process.env.OPENROUTER_MODEL_COMPETITOR_CLASSIFIER?.trim() || MODEL;
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  const response = await collectionFetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,

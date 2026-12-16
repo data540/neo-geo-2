@@ -1,5 +1,6 @@
 "use server";
 
+import { COLLECTION_PAUSED_MESSAGE, isCollectionEnabled } from "@/lib/collectionPause";
 import { generateRecommendations } from "@/lib/geo/generateRecommendations";
 import { buildRetrievalQueries, retrieveRelevantKnowledge } from "@/lib/geo/knowledgeRetrieval";
 import { getWorkspaceBrandPerformanceMetrics } from "@/lib/metrics/visibility";
@@ -146,6 +147,7 @@ export async function getRecommendationsCacheAction(
 export async function generateRecommendationsAction(
   workspaceId: string
 ): Promise<ActionResult<GeoRecommendation[]>> {
+  if (!isCollectionEnabled()) return { success: false, error: COLLECTION_PAUSED_MESSAGE };
   const supabase = await createClient();
 
   const { data: { user } } = await supabase.auth.getUser();

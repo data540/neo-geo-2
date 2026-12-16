@@ -1,3 +1,4 @@
+import { isCollectionEnabled } from "@/lib/collectionPause";
 // Refresca los datos SERP de Google AI Overview para todos los prompts activos
 // de workspaces con gemini habilitado.
 //
@@ -41,6 +42,8 @@ export const refreshAioSerpData = inngest.createFunction(
     retries: 1,
   },
   async ({ step }) => {
+    if (!isCollectionEnabled()) return { skipped: true, reason: "collection_paused" };
+
     const supabase = getServiceClient();
 
     // 1. Obtener el ID del proveedor gemini

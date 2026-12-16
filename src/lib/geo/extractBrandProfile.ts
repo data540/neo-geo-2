@@ -1,3 +1,4 @@
+import { collectionFetch } from "@/lib/collectionPause";
 import { createHash } from "node:crypto";
 import { DEFAULT_OPENROUTER_MODELS } from "@/lib/llm/modelDefaults";
 import type {
@@ -115,7 +116,7 @@ function extractJsonObject(text: string): unknown {
 async function fetchJinaMarkdown(url: string): Promise<string | null> {
   // 20s: las páginas SPA pesadas (p. ej. programas de fidelización) tardan en
   // renderizar en Jina; con 12s se descartaban y sesgaban el análisis.
-  const response = await fetch(`https://r.jina.ai/${url}`, {
+  const response = await collectionFetch(`https://r.jina.ai/${url}`, {
     headers: { Accept: "text/plain" },
     signal: AbortSignal.timeout(20_000),
   });
@@ -388,7 +389,7 @@ export async function extractBrandProfile(
   const model =
     process.env.OPENROUTER_MODEL_COMPANY_BIO?.trim() || DEFAULT_OPENROUTER_MODELS.chatgpt;
   const inputDigest = createHash("sha256").update(content).digest("hex");
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  const response = await collectionFetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
